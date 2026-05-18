@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Creativo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="hero-label">alina olmos</p>
+                <h1 class="hero-title">
+                    Diseños que<br>
+                    <span class="hero-highlight">se sienten.</span>
+                </h1>
+                <p class="hero-description">
+                    Una colección de proyectos donde el diseño, la emoción y la
+                    identidad visual se mezclan para crear experiencias con alma.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Ver Proyectos</button>
+                    <button class="btn btn-secondary">Contacto</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="about-container">
+                <div class="about-left">
+                    <p class="section-label">Sobre mí</p>
+                    <h2 class="about-title">Diseño desde lo emocional.</h2>
+                </div>
+                <p class="about-text">
+                    Mi trabajo mezcla estética editorial, sensibilidad artística y marketing estratégico. Busco transformar ideas en marcas potentes y contenidos visuales que capten la atención de manera inmediata en el entorno digital.
+                </p>
+            </div>
+        </section>
+
+        <section class="projects">
+            <div class="projects-container">
+                <div class="projects-header">
+                    <div>
+                        <p class="section-label">Portfolio</p>
+                        <h2 class="projects-title">Proyectos destacados.</h2>
+                    </div>
+                    <p class="projects-description">
+                        
+                    </p>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    </div>
+            </div>
+        </section>
+
+        <section class="quote">
+            <div class="quote-container">
+                <p class="quote-text">
+                    "No quiero hacer diseños vacíos.<br>
+                    Quiero crear algo que la gente pueda sentir."
+                </p>
+            </div>
+        </section>
+
+        <section class="contact">
+            <div class="contact-container">
+                <p class="section-label">Contacto</p>
+                <h2 class="contact-title">Hagamos algo increíble.</h2>
+                <p class="contact-description">
+                    Disponible para proyectos creativos, diseño visual, branding,
+                    portadas y experiencias artísticas.
+                </p>
+                <button class="btn btn-primary btn-large">Escribirme</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <p class="modal-category" id="modalCategory">Categoría</p>
+                <h3 class="modal-title" id="modalTitle">Título del Proyecto</h3>
+            </div>
+            <div class="modal-body">
+                <p class="modal-section-title">Clientes y trabajos realizados:</p>
+                <div id="modalDetailedContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
