@@ -1,305 +1,279 @@
 /* ==========================================================================
-   1. RESET Y CONFIGURACIÓN BASE (Limpia los valores por defecto del navegador)
+   1. RESET Y CONFIGURACIÓN BASE
    ========================================================================== */
 * {
-    margin: 0;         /* Saca los márgenes externos que traen las etiquetas por defecto */
-    padding: 0;        /* Saca los rellenos internos por defecto */
-    box-sizing: border-box; /* Hace que el ancho y alto incluyan bordes y paddings sin romperse */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; /* Tipografía estilo Apple/Sleek */
-    background-color: #000;  /* Fondo negro absoluto para toda la web */
-    color: #fff;             /* Texto color blanco general */
-    overflow-x: hidden;      /* Evita el scroll horizontal molesto hacia los costados */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
 }
 
 html {
-    scroll-behavior: smooth; /* Hace que al tocar los botones la pantalla baje de forma suave */
+    scroll-behavior: smooth;
 }
 
 /* ==========================================================================
-   2. HERO SECTION (La pantalla de bienvenida apenas entrás)
+   2. HERO SECTION
    ========================================================================== */
 .hero {
-    position: relative;      /* Permite posicionar las capas de fondo adentro de esta sección */
-    min-height: 100vh;       /* Fuerza a la sección a ocupar el 100% del alto del monitor/pantalla */
-    display: flex;           /* Activa flexbox para centrar el contenido */
-    align-items: center;     /* Centra verticalmente el texto de bienvenida */
-    justify-content: center; /* Centra horizontalmente el texto de bienvenida */
-    padding: 1.5rem;         /* Margen interno para que en celulares el texto no toque los bordes */
-    overflow: hidden;        /* Recorta cualquier destello o luz de fondo que se pase del límite */
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    overflow: hidden;
 }
 
-/* Luces difuminadas de fondo (Los destellos azul y cian que flotan de fondo) */
 .hero::before {
-    content: '';             /* Obligatorio para que exista este elemento visual */
-    position: absolute;      /* Flota por encima de la capa base */
-    inset: 0;                /* Se estira cubriendo todo el tamaño del Hero */
+    content: '';
+    position: absolute;
+    inset: 0;
     background: 
-        radial-gradient(circle at top, rgba(0, 132, 255, 0.25), transparent 35%), /* Luz azul arriba */
-        radial-gradient(circle at bottom right, rgba(0, 183, 255, 0.18), transparent 30%); /* Luz cian abajo derecha */
-    pointer-events: none;    /* Hace que las luces sean "invisibles" al mouse para poder clickear botones */
-    z-index: 1;              /* Posicionado justo encima del fondo oscuro */
+        radial-gradient(circle at top, rgba(0, 132, 255, 0.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(0, 183, 255, 0.18), transparent 30%);
+    pointer-events: none;
+    z-index: 1;
 }
 
-/* Capa de oscuridad (El degradado oscuro de fondo para que se lea bien el texto) */
 .hero-overlay {
-    position: absolute;      /* Posicionado de forma fija en la sección */
-    inset: 0;                /* Cubre todo el tamaño del Hero */
-    background: linear-gradient(to bottom, #020617, #071126, #000); /* Degradado de azul oscuro a negro */
-    opacity: 0.95;           /* Opacidad casi al máximo para fundir el fondo */
-    z-index: 0;              /* Capa del fondo absoluto */
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, #020617, #071126, #000);
+    opacity: 0.95;
+    z-index: 0;
 }
 
-/* Caja de contenido de bienvenida */
 .hero-content {
-    position: relative;      /* Se posiciona por encima de las luces */
-    z-index: 10;             /* Trae el texto al frente de todo para que sea clickeable */
-    max-width: 42rem;        /* Ancho máximo de la caja para que el texto no se estire infinito al costado */
-    text-align: center;      /* Centra todo el texto, subtítulos y botones */
+    position: relative;
+    z-index: 10;
+    max-width: 54rem;
+    text-align: center;
 }
 
-/* El mini texto arriba del título ("Portfolio Digital") */
 .hero-label {
-    font-size: 0.875rem;     /* Tamaño de letra chico y estético */
-    text-transform: uppercase; /* Fuerza las letras a Mayúsculas */
-    letter-spacing: 0.2em;   /* Separa las letras entre sí para un toque de diseño */
-    color: #96989c;          /* Color azul eléctrico */
-    margin-bottom: 1.5rem;   /* Separación con el título de abajo */
-    font-weight: 600;        /* Grosor de letra tirando a negrita */
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: #a1a1aa;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
 }
 
-/* El título gigante ("Diseños que se sienten") */
 .hero-title {
-    font-size: 5.5rem;       /* Letra gigante */
-    font-weight: 900;        /* Letra ultra gruesa/pesada (Extra Bold) */
-    line-height: 1.15;       /* Distancia entre renglones para que no se encimen */
-    letter-spacing: -0.02em; /* Junta un poquito las letras para que tenga más impacto visual */
-    margin-bottom: 1.5rem;   /* Separación con la descripción de abajo */
-    color: #fff;             /* Color blanco */
+    /* CLAMP: Ajusta dinámicamente la tipografía entre 3rem (móvil) y 5.5rem (computadora) sin romperse */
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: #fff;
 }
 
-/* El texto de color degradado ("se sienten.") */
 .hero-highlight {
-    background: linear-gradient(to right, #06f0ff, #3b82f6); /* Degradado de cian a azul */
-    -webkit-background-clip: text; /* Hack para que el degradado rellene solo las letras */
-    -webkit-text-fill-color: transparent; /* Hace transparente el color base para que se vea el degradado */
+    background: linear-gradient(to right, #06f0ff, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-/* El texto descriptivo del Hero */
 .hero-description {
-    font-size: 1.125rem;     /* Tamaño de letra mediano tirando a grande */
-    line-height: 1.6;        /* Separación de renglones cómoda para leer */
-    color: #94a3b8;          /* Gris claro/plateado para que no compita con el título */
-    margin-bottom: 2.5rem;   /* Separación con los dos botones de abajo */
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.6;
+    color: #94a3b8;
+    margin-bottom: 2.5rem;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* Contenedor de los dos botones juntos */
 .hero-buttons {
-    display: flex;           /* Alinea los botones uno al lado del otro */
-    gap: 1rem;               /* Separación de 16px fija entre los botones */
-    justify-content: center; /* Los centra horizontalmente en la pantalla */
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap; /* En pantallas diminutas baja el segundo botón de forma prolija */
 }
 
 /* ==========================================================================
-   3. BOTONES GENERALES
+   3. BOTONES GENERALES (CORREGIDOS ESTILO APPLE PREMIUM)
    ========================================================================== */
 .btn {
-    padding: 0.75rem 1.5rem; /* Relleno: 12px arriba/abajo y 24px a los costados */
-    border-radius: 9999px;   /* Bordes completamente redondeados (Botón cápsula) */
-    font-size: 0.937rem;     /* Tamaño de letra estándar para botones */
-    font-weight: 500;        /* Grosor de letra intermedio (Medium) */
-    cursor: pointer;         /* Cambia el cursor al ícono de la manito al pasar por encima */
-    transition: all 0.2s ease; /* Suaviza las animaciones de tamaño y color al pasar el mouse */
-    border: none;            /* Saca el borde feo que mete el navegador por defecto */
+    padding: 0.8rem 2rem;
+    border-radius: 9999px;
+    font-size: 0.937rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Botón Blanco Principal ("Ver Proyectos") */
 .btn-primary {
-    background-color: #3d3d3d67;  /* Fondo blanco puro */
-    color: #f4f0f0;             /* Texto negro para contrastar */
+    background-color: #fff;
+    color: #000;
 }
 
 .btn-primary:hover {
-    background-color: #0224ff; /* Cambia a un gris clarito al pasar el mouse */
-    transform: translateY(-2px); /* Eleva el botón 2px hacia arriba dándole dinamismo */
+    background-color: #e4e4e7;
+    transform: translateY(-2px);
 }
 
-/* Botón Transparente Secundario ("Contacto") */
 .btn-secondary {
-    background-color: rgba(255, 255, 255, 0.05); /* Fondo blanco ultra transparente */
-    color: #fff;             /* Texto blanco */
-    border: 1px solid rgba(255, 255, 255, 0.1); /* Mini borde gris semitransparente */
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .btn-secondary:hover {
-    background-color: rgb(0, 42, 255); /* Se oscurece un toque al pasar el mouse */
-    transform: translateY(-2px); /* Se eleva 2px hacia arriba igual que el principal */
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
 }
 
 .btn-large {
-    padding: 1rem 2.5rem;    /* Versión de botón más inflada para llamadas a la acción grandes */
-    font-size: 1.062rem;     /* Letra un toque más grande */
+    padding: 1rem 3rem;
+    font-size: 1.062rem;
 }
 
-
 /* ==========================================================================
-   4. ABOUT SECTION (Sección "Sobre mí" - CORREGIDA A LO LARGO)
+   4. ABOUT SECTION (Sección "Sobre mí")
    ========================================================================== */
 .about {
-    padding: 8rem 1.5rem;    /* Colchón de aire gigante arriba y abajo */
-    background-color: #020617; /* Tu azul noche premium */
-    border-top: 1px solid #1e293b; /* Línea divisoria superior */
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
+    background-color: #020617;
+    border-top: 1px solid #1e293b;
 }
 
 .about-container {
-    max-width: 76rem;        /* 🛠️ AGRANDADO: Abrimos el ancho de punta a punta de la sección de 56 a 68 
-                                para que el bloque tenga mucho más espacio horizontal para estirarse */
-    margin: 0 auto;          /* Centra la sección en el medio de la pantalla */
-    display: grid;           /* Activa el sistema Grid */
-    grid-template-columns: 1fr; /* En celulares se apila en una sola fila vertical */
-    gap: 2rem;               /* Separación base entre elementos */
+    max-width: 76rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
 }
 
-/* Configuración de grilla para computadoras */
 @media (min-width: 768px) {
     .about-container {
-        /* Divide el espacio: 0.8 partes para el título (más compacto) y 2 partes completas 
-           para que el texto de la derecha tenga vía libre para desparramarse a lo largo */
-        grid-template-columns: 0.8fr 2fr; 
-        gap: 5rem;           /* Separación elegante en el medio entre las dos columnas */
-        align-items: center;  /* Centra verticalmente el título con respecto al texto largo */
+        grid-template-columns: 0.8fr 2fr;
+        gap: 5rem;
+        align-items: center;
     }
 }
 
-/* El micro subtítulo ("Sobre mí") */
 .section-label {
-    font-size: 0.812rem;     
-    text-transform: uppercase; 
-    letter-spacing: 0.15em;  
-    color: #06f0ff;          /* Color Cian */
-    margin-bottom: 0.75rem;  
-    font-weight: 600;        
+    font-size: 0.812rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #06f0ff;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
 }
 
-/* El título principal de la izquierda ("Hola, soy...") */
 .about-title {
-    font-size: 2.25rem;      
-    font-weight: 800;        
-    line-height: 1.2;        
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.2;
 }
 
-/* El bloque de texto descriptivo de la derecha */
 .about-text {
-    font-size: 1.125rem;     /* Tamaño de letra mediano premium */
-    line-height: 1.75;       /* Interlineado Apple cómodo para leer */
-    color: #94a3b8;          /* Gris plateado */
-    
-    /* 🛠️ ARREGLO ESTRELLA: Cambiamos el 'max-width: 34rem' por '100%'. 
-       Esto le quita el freno de mano al texto y lo obliga a estirarse a lo largo 
-       de todo el ancho que le dé la columna, sin colapsar hacia abajo antes de tiempo */
-    max-width: 100%;        
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.75;
+    color: #94a3b8;
+    max-width: 100%;
 }
 
 /* ==========================================================================
-   5. PROJECTS SECTION (PORTFOLIO PRINCIPAL - LAS CARPETAS EXTERIORES)
+   5. PROJECTS SECTION (PORTFOLIO GENERAL RESPONSIVE)
    ========================================================================== */
 .projects {
-    padding: 8rem 1.5rem;    /* Relleno grande arriba y abajo */
-    background-color: #000;  /* Volvemos al negro absoluto */
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
+    background-color: #000;
 }
 
 .projects-container {
-    max-width: 76rem;        /* Ancho de grilla expandido */
-    margin: 0 auto;          /* Centra horizontalmente */
+    max-width: 76rem;
+    margin: 0 auto;
 }
 
-/* Encabezado del listado (Corregido para que no se tire la descripción a la punta) */
 .projects-header {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    margin-bottom: 4rem;
+    margin-bottom: 3.5rem;
 }
 
 @media (min-width: 768px) {
     .projects-header {
-        flex-direction: row; 
-        justify-content: flex-start; /* Alinea ambos textos a la izquierda en vez de enviarlos a las esquinas */
-        align-items: flex-end; 
-        gap: 6rem;               /* Distancia prolija fija entre el título y el bloque secundario */
-    }
-    
-    .projects-header > div {
-        max-width: 28rem;    
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: flex-end;
+        gap: 6rem;
     }
 }
 
 .projects-title {
-    font-size: 2.25rem;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
     font-weight: 800;
 }
 
-.projects-description {
-    font-size: 1.062rem;
-    line-height: 1.6;
-    color: #71717a;
-    max-width: 26rem;
-    padding-bottom: 0.2rem;     /* Alineación fina con la base tipográfica del título */
-}
-
-/* Grilla contenedora principal */
+/* Grilla externa adaptativa fluida */
 .projects-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* 1 columna en celular */
     gap: 2rem;
 }
 
 @media (min-width: 640px) {
     .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablets */
     }
 }
 
 @media (min-width: 1024px) {
     .projects-grid {
-        grid-template-columns: repeat(3, 1fr); /* 3 columnas principales en escritorio */
+        grid-template-columns: repeat(3, 1fr); /* 3 columnas en computadoras */
     }
 
-    /* SOLUCIÓN DE TU GRILLA EXTERIOR: Estira la última carpeta (Tarjetas de presentación) a lo largo ocupando las 3 columnas */
+    /* Formato alargado estilo Apple exclusivo para la última carpeta exterior (Tarjetas) */
     .project-card:last-child {
-        grid-column: span 3; /* Hace que ocupe las 3 columnas horizontales de ancho completo */
-        display: flex;       /* La transforma de bloque a una fila horizontal estilo banner */
-        align-items: center; /* Centra la foto y el texto verticalmente adentro */
-        min-height: 220px;   /* Altura fija para que quede estilizada como banner de Apple */
+        grid-column: span 3;
+        display: flex;
+        align-items: center;
+        min-height: 220px;
     }
 
     .project-card:last-child .project-image {
-        width: 40%;          /* La foto ocupa el 40% izquierdo del banner alargado */
+        width: 40%;
         height: 100%;
-        aspect-ratio: auto;  /* Apaga la proporción cuadrada de las tarjetas comunes */
+        aspect-ratio: auto;
     }
 
     .project-card:last-child .project-content {
-        width: 60%;          /* El texto ocupa el 60% derecho restante del banner */
-        padding: 2.5rem;     /* Más relleno interior para que respire de forma premium */
+        width: 60%;
+        padding: 2.5rem;
     }
 }
 
-/* CARDS DEL PORTFOLIO */
 .project-card {
-    background-color: #09090b; 
-    border: 1px solid #18181b;  
-    border-radius: 12px;       
-    overflow: hidden;          
-    transition: all 0.3s ease; 
+    background-color: #09090b;
+    border: 1px solid #18181b;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
 }
 
 .project-card:hover {
-    transform: translateY(-4px); 
-    border-color: #27272a;     
-    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.7); 
+    transform: translateY(-4px);
+    border-color: #27272a;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.7);
 }
 
 .project-image {
@@ -364,10 +338,10 @@ html {
 }
 
 /* ==========================================================================
-   6. QUOTE SECTION (Frase destacada)
+   6. QUOTE SECTION
    ========================================================================== */
 .quote {
-    padding: 8rem 1.9rem;
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
 }
 
 .quote-container {
@@ -377,25 +351,19 @@ html {
 }
 
 .quote-text {
-    font-size: 1.875rem;
-    line-height: 1.2;
+    font-size: clamp(1.35rem, 3.5vw, 2.5rem);
+    line-height: 1.3;
     font-weight: 300;
     color: #fff;
     font-style: italic;
     text-shadow: 0 0 30px rgba(34, 211, 238, 0.2);
 }
 
-@media (min-width: 768px) {
-    .quote-text {
-        font-size: 3rem;
-    }
-}
-
 /* ==========================================================================
-   7. CONTACT SECTION (¡CORREGIDA PARA QUE NO SE CORTEN LAS LETRAS!)
+   7. CONTACT SECTION (RESPONSIVE SEGURO ADAPTATIVO)
    ========================================================================== */
 .contact {
-    padding: 8rem 1.9rem;
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
     border-top: 1px solid #27272a;
 }
 
@@ -405,40 +373,35 @@ html {
     text-align: center;
 }
 
-/* El título final ("Hagamos algo increíble.") */
 .contact-title {
-    font-size: 7rem;           /* Letra grande inicial */
-    font-weight: 900;          /* Grosor máximo (Extra Bold) */
-    line-height: 1.2;          /* Separa renglones para evitar cortes de renderizado */
+    /* CORREGIDO: Evita que el 7rem quiebre la pantalla de los teléfonos */
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.2;
     display: inline-block;
-    padding-bottom: 0.5rem;    /* Espacio físico para las colitas de la g y la p */
-    background: linear-gradient(to right, #fff, #06f0ff, #3b82f6); /* Degradado lineal de blanco a cian y azul */
-    -webkit-background-clip: text; /* Clipa el fondo degradado para que viva solo adentro del texto */
-    -webkit-text-fill-color: transparent; /* Pone transparente el color sólido del texto */
-    margin-bottom: 1.5rem;     /* Separación prolija con la descripción de abajo */
-}
-
-@media (min-width: 768px) {
-    .contact-title {
-        font-size: 4.5rem;     /* Se expande gigante en computadoras de escritorio */
-    }
+    padding-bottom: 0.5rem;
+    background: linear-gradient(to right, #fff, #06f0ff, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
 }
 
 .contact-description {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
     color: #a1a1aa;
     max-width: 42rem;
     margin-left: auto;
     margin-right: auto;
-    font-size: 1.125rem;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.6;
 }
 
 .contact-container .btn-primary {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
 }
 
 /* ==========================================================================
-   8. MODAL CONTENEDOR (DESGLOSE DE TRABAJOS DE CLIENTES)
+   8. MODAL CONTENEDOR INTERACTIVO (COMPLETAMENTE MOBILE-FRIENDLY)
    ========================================================================== */
 .modal-overlay {
     position: fixed;
@@ -467,7 +430,7 @@ html {
     width: 100%;
     max-width: 76rem;
     border-radius: 24px;
-    padding: 3rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
     position: relative;
     transform: scale(0.97);
     transition: transform 0.3s ease;
@@ -482,14 +445,15 @@ html {
 
 .modal-close {
     position: absolute;
-    top: 2rem;
-    right: 2rem;
+    top: 1.5rem;
+    right: 1.5rem;
     background: transparent;
     border: none;
     color: #a1a1aa;
-    font-size: 2.5rem;
+    font-size: 2.25rem;
     cursor: pointer;
     line-height: 1;
+    z-index: 50;
 }
 
 .modal-close:hover {
@@ -503,10 +467,11 @@ html {
     letter-spacing: 0.2em;
     font-weight: 600;
     margin-bottom: 0.5rem;
+    padding-right: 2rem;
 }
 
 .modal-title {
-    font-size: 2.5rem;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
     font-weight: 900;
     color: #fff;
     margin-bottom: 2.5rem;
@@ -522,7 +487,7 @@ html {
     padding-bottom: 0.5rem;
 }
 
-/* Grilla interna de marcas */
+/* Grilla base interna para carpetas chicas (Logos, Folletos, Portadas) */
 .modal-showcase-container {
     display: grid;
     grid-template-columns: 1fr;
@@ -531,7 +496,6 @@ html {
 
 @media (min-width: 768px) {
     .modal-showcase-container {
-        /* Configuración base por defecto para el resto de las carpetas compactas */
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     }
 }
@@ -563,110 +527,104 @@ html {
 }
 
 /* ==========================================================================
-   9. GRILLAS DE IMÁGENES INTERNAS (FORMATO LISTA EDITORIAL PARA PUBLICIDAD/MINIATURAS)
+   9. GRILLAS INTERNAS (INTEGRACIÓN FLUIDA PARA PC Y CELULAR)
    ========================================================================== */
 .showcase-gallery-grid {
     display: grid;
-    /* Por defecto todos los apartados comunes (Logos, Folletos, Portadas) se ven compactos en 4 columnas */
-    grid-template-columns: repeat(4, 1fr); 
-    gap: 0.5rem;               
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas en celulares por defecto */
+    gap: 0.5rem;
 }
 
-/* RECUADROS INDIVIDUALES DEL MOSAICO (Los wraps cuadrados base) */
+@media (min-width: 480px) {
+    .showcase-gallery-grid {
+        grid-template-columns: repeat(4, 1fr); /* Abre a 4 columnas en pantallas medianas/PC */
+    }
+}
+
+/* RECUADROS INDIVIDUALES DEL MOSAICO */
 .showcase-img-wrapper {
-    aspect-ratio: 1 / 1;       /* Cuadrados perfectos (1:1) */
-    background-color: #0c0c0e; /* Fondo negro mate de respaldo */
-    border: 1px solid #27272a;  
-    border-radius: 12px;       
-    overflow: hidden;          
-    cursor: pointer;           
-    display: flex;             
-    align-items: center;       
-    justify-content: center;   
-    transition: transform 0.2s ease, border-color 0.2s ease; 
+    aspect-ratio: 1 / 1;
+    background-color: #0c0c0e;
+    border: 1px solid #27272a;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .showcase-img-wrapper:hover {
-    transform: scale(1.04);    
-    border-color: #06f0ff;     
+    transform: scale(1.04);
+    border-color: #06f0ff;
 }
 
 .showcase-img-wrapper img {
     width: 100%;
     height: 100%;
-    object-fit: cover;         /* Por defecto cortan y cubren la superficie */
+    object-fit: cover;
     transition: transform 0.3s ease;
 }
 
-/* FORMATO INTEGRAL HORIZONTAL: Cuando abrís Publicidad, Miniaturas o Banners gracias al cambio del JS */
+/* FORMATO FEED EDITORIAL ANCHO (Publicidad, Miniaturas y Banners) */
 @media (min-width: 768px) {
     .modal-showcase-container:has(.grid-publicidad) {
-        grid-template-columns: 1fr !important; /* Fuerza una sola hilera gigante por cliente */
-        gap: 4rem;                             /* Aire holgado de separación vertical */
+        grid-template-columns: 1fr !important; /* Desactiva bloques angostos en PC */
+        gap: 4rem;
     }
 
     .modal-showcase-container:has(.grid-publicidad) .showcase-column {
-        grid-column: 1 / -1 !important;   /* Ocupa el 100% horizontal de punta a punta */
-        border-right: none !important;    /* Vuela las líneas divisorias del medio */
-        padding-right: 0 !important;      
-        border-bottom: 1px solid #18181b; /* Inserta línea de cierre abajo de cada marca */
-        padding-bottom: 2.5rem;           
+        grid-column: 1 / -1 !important;
+        border-right: none !important;
+        padding-right: 0 !important;
+        border-bottom: 1px solid #18181b;
+        padding-bottom: 2.5rem;
     }
 
     .modal-showcase-container:has(.grid-publicidad) .showcase-column:last-child {
-        border-bottom: none !important;   /* Le quita la línea a la última marca de la grilla */
+        border-bottom: none !important;
         padding-bottom: 0 !important;
     }
 }
 
-/* PREVISUALIZACIÓN MEJORADA: Obliga a las imágenes a encogerse completas sin recortar texto ni logos */
+/* CONFIGURACIÓN INTERNA DE LA LISTA HORIZONTAL EN PC */
 .grid-publicidad {
-    grid-template-columns: repeat(4, 1fr) !important; /* 4 columnas fijas súper prolijas por hilera */
-    gap: 0.75rem !important; 
+    grid-template-columns: repeat(2, 1fr) !important; /* Celular arranca en 2 prolijo */
+    gap: 0.75rem !important;
+}
+
+@media (min-width: 550px) {
+    .grid-publicidad {
+        grid-template-columns: repeat(4, 1fr) !important; /* Computadoras abren en 4 columnas anchas */
+    }
 }
 
 .grid-publicidad .showcase-img-wrapper img {
-    object-fit: contain !important; /* ¡ENTRAN COMPLETAS! Chau recortes ni zooms raros en mockups o posts */
-    padding: 0.5rem !important;     /* Margen interno sutil para que respiren las piezas gráficas */
+    object-fit: contain !important; /* No altera tus mockups ni corta los textos */
+    padding: 0.5rem !important;
 }
 
-/* SOPORTE RECTANGULAR PANORÁMICO (16:9): Evita deformar miniaturas de Youtube o headers */
+/* ASPECT RATIO PANORÁMICO DINÁMICO (16:9): Miniaturas y Banners */
 .modal-container:has(#modalTitle:contains("Miniaturas")) .grid-publicidad .showcase-img-wrapper,
-.modal-container:has(#modalTitle:contains("Banners")) .grid-publicidad .showcase-img-wrapper,
-.grid-banners .showcase-img-wrapper {
-    aspect-ratio: 16 / 9 !important; /* Pasa a formato panorámico rectangular pro */
+.modal-container:has(#modalTitle:contains("Banners")) .grid-publicidad .showcase-img-wrapper {
+    aspect-ratio: 16 / 9 !important;
 }
 
-/* ARREGLO FINAL EXTRACTO BANNERS: Obliga de verdad a que tus cabeceras anchas usen contain y entren completas sin zoom */
-.modal-container:has(#modalTitle:contains("Banners")) .grid-publicidad .showcase-img-wrapper img,
-.grid-banners .showcase-img-wrapper img {
-    object-fit: contain !important; /* ¡CHAU ZOOM! Desactiva el reescalado rancio y muestra la cabecera completa de punta a punta */
-    padding: 0.3rem !important;     /* Colchón de aire protector fino para separar del borde gris */
-}
-
-/* Responsive fluido para celulares y tablets */
-@media (max-width: 900px) {
-    .grid-publicidad {
-        grid-template-columns: repeat(2, 1fr) !important; 
-    }
-}
-
-@media (max-width: 768px) {
-    .showcase-gallery-grid, .grid-publicidad {
-        grid-template-columns: repeat(2, 1fr) !important; /* Fuerza 2 columnas estables en móviles */
-    }
+/* Protección total anticaída de escalas para Banners */
+.modal-container:has(#modalTitle:contains("Banners")) .grid-publicidad .showcase-img-wrapper img {
+    object-fit: contain !important;
+    padding: 0.3rem !important;
 }
 
 /* ==========================================================================
    10. CONTENEDOR DE PDF MINIATURIZADO
    ========================================================================== */
 .pdf-embed-container {
-    background-color: #0c0c0e; 
-    position: relative;        
+    background-color: #0c0c0e;
+    position: relative;
     overflow: hidden;
-    aspect-ratio: 1 / 1 !important; 
-    grid-column: auto !important;
-    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
 }
 
 .pdf-embed-container object {
@@ -675,22 +633,22 @@ html {
     height: 100%;
     border-radius: 8px;
     background-color: #0c0c0e;
-    pointer-events: none;      
+    pointer-events: none;
 }
 
 .pdf-embed-container::after {
-    content: 'PDF';            
-    position: absolute;        
-    bottom: 0.35rem;           
-    right: 0.35rem;            
-    background-color: rgba(9, 9, 11, 0.9); 
-    border: 1px solid rgba(239, 68, 68, 0.3); 
-    color: #ef4444;            
-    font-size: 0.55rem;        
-    font-weight: 800;          
-    padding: 0.15rem 0.35rem;  
-    border-radius: 4px;        
-    pointer-events: none;      
+    content: 'PDF';
+    position: absolute;
+    bottom: 0.35rem;
+    right: 0.35rem;
+    background-color: rgba(9, 9, 11, 0.9);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    font-size: 0.55rem;
+    font-weight: 800;
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+    pointer-events: none;
 }
 
 .pdf-fallback-content {
@@ -705,117 +663,107 @@ html {
    11. INTERFAZ INTEGRADA PARA PREVIEWS DE VIDEO .MP4
    ========================================================================== */
 .video-preview-container {
-    background-color: #000;    
-    position: relative;        
+    background-color: #000;
+    position: relative;
     overflow: hidden;
 }
 
 .video-preview-container video {
     width: 100%;
     height: 100%;
-    object-fit: cover;         
-    pointer-events: none;      
+    object-fit: cover;
+    pointer-events: none;
 }
 
 .video-preview-container::after {
-    content: '▶ VIDEO';       
+    content: '▶ VIDEO';
     position: absolute;
     bottom: 0.35rem;
     right: 0.35rem;
-    background-color: rgba(9, 9, 11, 0.9); 
-    border: 1px solid rgba(6, 240, 255, 0.3); 
-    color: #06f0ff;            
-    font-size: 0.55rem;        
+    background-color: rgba(9, 9, 11, 0.9);
+    border: 1px solid rgba(6, 240, 255, 0.3);
+    color: #06f0ff;
+    font-size: 0.55rem;
     font-weight: 800;
     padding: 0.15rem 0.35rem;
     border-radius: 4px;
-    pointer-events: none;      
-}
-
-.video-preview-container:hover video {
-    transform: scale(1.02);    
-    filter: brightness(1.1);   
+    pointer-events: none;
 }
 
 /* ==========================================================================
-   12. COMPONENTE LIGHTBOX FLOATING (PREVISUALIZAR FOTOS Y PDF GIGANTES)
+   12. COMPONENTE LIGHTBOX FLOATING (CINE OVERLAY)
    ========================================================================== */
 .lightbox-overlay {
-    position: fixed;           
-    inset: 0;                  
-    background-color: rgba(2, 6, 23, 0.95); 
-    backdrop-filter: blur(20px); 
+    position: fixed;
+    inset: 0;
+    background-color: rgba(2, 6, 23, 0.95);
+    backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    z-index: 99999;            /* La capa suprema flotante por encima de todo */
-    display: flex;             
-    align-items: center;       
-    justify-content: center;   
-    opacity: 0;                
-    pointer-events: none;      
-    transition: opacity 0.3s ease; 
-    padding: 2rem;             
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 1rem;
 }
 
 .lightbox-overlay.active {
-    opacity: 1;                
-    pointer-events: auto;      
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .lightbox-content {
-    max-width: 90vw;           
-    max-height: 85vh;          
+    max-width: 95vw;
+    max-height: 85vh;
     width: auto;
     height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;       
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 25px 60px -10px rgba(0,0,0,0.9); 
+    box-shadow: 0 25px 60px -10px rgba(0,0,0,0.9);
 }
 
 .lightbox-content object {
-    width: 75vw;               
-    height: 80vh;              
-    background-color: #18181b; 
-    border-radius: 12px;       
-    border: 1px solid #27272a;  
+    width: 90vw;
+    height: 80vh;
+    background-color: #18181b;
+    border-radius: 12px;
+    border: 1px solid #27272a;
 }
 
 .lightbox-content img, .lightbox-video-player {
-    max-width: 100%;           
-    max-height: 85vh;          
-    object-fit: contain;       
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
     border-radius: 8px;
 }
 
 .lightbox-close {
-    position: absolute;        
-    top: 2rem;                 
-    right: 2rem;               
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
     background: transparent;
     border: none;
     color: #a1a1aa;
-    font-size: 3rem;           
+    font-size: 2.5rem;
     cursor: pointer;
     line-height: 1;
-    transition: color 0.2s ease;
-}
-
-.lightbox-close:hover {
-    color: #fff;               
 }
 
 /* ==========================================================================
-   13. SCROLLBARS PREMIUM (Estilización de las barras de la ventana emergente)
+   13. SCROLLBARS PREMIUM
    ========================================================================== */
-.modal-container::-webkit-scrollbar { 
-    width: 8px;                
+.modal-container::-webkit-scrollbar {
+    width: 6px;
 }
-.modal-container::-webkit-scrollbar-track { 
-    background: transparent;   
+.modal-container::-webkit-scrollbar-track {
+    background: transparent;
 }
-.modal-container::-webkit-scrollbar-thumb { 
-    background: #27272a;       
-    border-radius: 99px;       
+.modal-container::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 99px;
 }

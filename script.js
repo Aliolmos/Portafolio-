@@ -17,8 +17,7 @@ const projects = [
                     "Banners/SentioDesk.png",
                     "Banners/SZ.png"
                 ]
-            },
-            
+            }
         ]
     },
     {
@@ -45,7 +44,7 @@ const projects = [
         title: "Logos",
         category: "Identidad Visual",
         description: "Desarrollo de sistemas de marca vectoriales únicos, funcionales y con alta carga conceptual.",
-        image: "Logos/LOGOS.png",
+        image: "logos/LOGOS.png",
         details: [
             { 
                 name: "Sistemas de Marca", 
@@ -91,14 +90,14 @@ const projects = [
                 name: "Tasacionescordoba", 
                 tasks: "Composiciones atractivas enfocadas al sector inmobiliario.",
                 images: [
-                    "Miniaturas/tasacionesCordoba/tasacionescordoba.png",
+                    "Miniaturas/tasacionesCordoba/tasacionescordoba.png"
                 ]
             },
             { 
                 name: "Centromedico", 
                 tasks: "Diseño estético y confiable orientado a la salud.",
                 images: [
-                    "Miniaturas/CentroMedico/Cmedicos.png",
+                    "Miniaturas/CentroMedico/Cmedicos.png"
                 ]
             }
         ]
@@ -115,7 +114,7 @@ const projects = [
                 tasks: "Maquetación de sobrecubierta para la obra de la autora HAN.",
                 images: [
                     "Portadas de libros/jeong.png",
-                    "Portadas de libros/Han.png",
+                    "Portadas de libros/Han.png"
                 ]
             }
         ]
@@ -209,7 +208,7 @@ const projects = [
                     "Publicidad/TasacionesCordoba/TasacionesCordoba(1).png",
                     "Publicidad/TasacionesCordoba/TasacionesCordoba(2).png",
                     "Publicidad/TasacionesCordoba/Tasaccordoba.png",
-                    "Publicidad/TasacionesCordoba/Tasacionescb.png",
+                    "Publicidad/TasacionesCordoba/Tasacionescb.png"
                 ]
             }
         ]
@@ -226,7 +225,8 @@ const projects = [
                 tasks: "Maquetación de tarjetas personales con acabados corporativos.",
                 images: [
                     "Tarjetas de presentacion/tasacionesCordoba.pdf",
-                    "Tarjetas de presentacion/SentioDesk.pdf",                ]
+                    "Tarjetas de presentacion/SentioDesk.pdf"
+                ]
             }
         ]
     }
@@ -264,7 +264,7 @@ function openModal(projectId) {
         modalTitle.textContent = project.title;
         modalCategory.textContent = project.category;
 
-        // SOLUCIÓN AL CHECK JS: Ahora banners, publicidad y miniaturas usan la grilla pro de ancho completo horizontal
+        // SELECCIÓN AUTOMÁTICA DE DISEÑO: Banners, Publicidad y Miniaturas adoptan la grilla pro de ancho completo horizontal
         const gridClass = (project.id === "publicidad" || project.id === "miniaturas" || project.id === "banners") ? "showcase-gallery-grid grid-publicidad" : "showcase-gallery-grid";
 
         modalDetailedContent.innerHTML = `
